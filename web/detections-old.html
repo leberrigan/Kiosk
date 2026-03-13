@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="./favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FlexDash</title>
+    <script src="/flexdash/assets/socket.io.min.js"></script>
+    <script src="/flexdash/assets/draw-antennas.js"></script>
+    <script src="/flexdash/assets/detection-feed.js"></script>
+    <link rel="stylesheet" href="/flexdash/assets/index.c034ac31.css">
+    <script src="/flexdash/assets/detections.js"></script>
+    <script>
+      flexdash_options = {
+        title: 'SG',
+        theme: 'light',
+        sio: window.location.origin + '/fd', // socket.io
+      }
+    </script>
+      
+    <style>
+      body {
+        background: #0a0f1a;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        margin: 0;
+        font-family: monospace;
+        color: #4a9eff;
+        gap: 24px;
+      }
+      h2 { margin: 0; opacity: 0.6; letter-spacing: 0.15em; font-size: 13px; }
+      .controls { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+      button {
+        background: #0d1626;
+        border: 1px solid #4a9eff44;
+        color: #4a9eff;
+        padding: 6px 14px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-family: monospace;
+        font-size: 12px;
+      }
+      button:hover { background: #4a9eff22; }
+      #antenna-diagram {
+      }
+      #antenna-diagram {
+        width: fit-content
+      }
+      .content {
+          display: flex;
+          width: 100%;
+      }
+
+      .antenna-panel {
+          flex: 0 0 auto;   /* shrinks to fit content, never grows */
+      }
+
+      .feed-panel {
+          flex: 1 1 0;      /* takes up all remaining space */
+          min-width: 0;     /* prevents overflow blowing past the container */
+      }
+
+      @media (max-width: 48rem) {
+          .content {
+              flex-direction: column;
+          }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app" class="content">
+      <div class="antenna-panel">
+        <div id="antenna-diagram"></div>
+      </div>
+      
+      
+      <div class="feed-panel">
+        <div id="detection-feed"></div>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="./favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FlexDash</title>
+    <script src="/flexdash/assets/socket.io.min.js"></script>
+    <script src="/flexdash/assets/draw-antennas.js"></script>
+    <script src="/flexdash/assets/detection-feed.js"></script>
+    <link rel="stylesheet" href="/flexdash/assets/index.c034ac31.css">
+    <script src="/flexdash/assets/detections.js"></script>
+    <script>
+      flexdash_options = {
+        title: 'SG',
+        theme: 'light',
+        sio: window.location.origin + '/fd',
+      }
+    </script>
+
+    <style>
+
+      /* ── Reset & base ───────────────────────────────────────────────── */
+      *, *::before, *::after { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: 'Roboto', 'Roboto Mono', monospace;
+      }
+
+      /* ── Layout ─────────────────────────────────────────────────────── */
+      #app {
+        display: flex;
+        width: 100%;
+        min-height: 100vh;
+        transition: background 0.3s, color 0.3s;
+      }
+
+      .antenna-panel {
+        flex: 0 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+      }
+
+      #antenna-diagram {
+        width: fit-content;
+      }
+
+      .feed-panel {
+        flex: 1 1 0;
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      #detection-feed {
+        width:100%;
+      }
+
+      @media (max-width: 48rem) {
+        #app { flex-direction: column; }
+        .antenna-panel { padding: 16px 16px 0; }
+      }
+
+
+      /* ══════════════════════════════════════════════════════════════════
+         LIGHT THEME  (default)
+         Matches the light FlexDash screenshot — white/light-grey panels,
+         dark text, blue & green accents.
+      ══════════════════════════════════════════════════════════════════ */
+
+      #app {
+        background: #f4f6f9;
+        color: #1a2638;
+      }
+
+      /* Antenna SVG — blue on light background */
+      #app #antenna-diagram svg [id^="antenna"] line,
+      #app #antenna-diagram svg [id^="antenna"] polygon,
+      #app #antenna-diagram svg [id^="antenna"] circle:not([id$="-hub"]) {
+        stroke: #2268c4;
+        fill:   #2268c4;
+      }
+      #app #antenna-diagram svg [id$="-hub"] {
+        fill: #2268c4;
+      }
+
+      /* Detection feed CSS variables — light */
+      #app .df-root {
+        --df-text:        #1a2638;
+        --df-text-dim:    rgba(40,70,110,0.55);
+        --df-text-label:  rgba(60,90,140,0.5);
+        --df-accent:      #1f7a56;
+        --df-accent-blue: #2268c4;
+        --df-warn:        #b07300;
+        --df-card-bg:     rgba(255,255,255,0.9);
+        --df-card-border: rgba(60,110,200,0.15);
+        --df-card-img-bg: rgba(220,232,255,0.6);
+        --df-separator:   rgba(60,110,200,0.1);
+      }
+
+
+      /* ══════════════════════════════════════════════════════════════════
+         DARK THEME  (#app.theme--dark)
+         Matches the dark FlexDash screenshot — deep navy, steel-blue
+         antenna lines, green accents.
+      ══════════════════════════════════════════════════════════════════ */
+
+      #app.theme--dark {
+        background: #0a0f1a;
+        color: #c8d8e8;
+      }
+
+      /* Antenna SVG — steel blue on dark background */
+      #app.theme--dark #antenna-diagram svg [id^="antenna"] line,
+      #app.theme--dark #antenna-diagram svg [id^="antenna"] polygon,
+      #app.theme--dark #antenna-diagram svg [id^="antenna"] circle:not([id$="-hub"]) {
+        stroke: #4a9eff;
+        fill:   #4a9eff;
+      }
+      #app.theme--dark #antenna-diagram svg [id$="-hub"] {
+        fill: #4a9eff;
+      }
+
+      /* Detection feed CSS variables — dark */
+      #app.theme--dark .df-root {
+        --df-text:        #c8d8e8;
+        --df-text-dim:    rgba(160,190,220,0.45);
+        --df-text-label:  rgba(120,160,210,0.4);
+        --df-accent:      #3ddc84;
+        --df-accent-blue: #4a9eff;
+        --df-warn:        #e6a817;
+        --df-card-bg:     rgba(15,25,50,0.75);
+        --df-card-border: rgba(74,158,255,0.13);
+        --df-card-img-bg: rgba(30,55,100,0.4);
+        --df-separator:   rgba(74,158,255,0.1);
+      }
+
+    </style>
+  </head>
+  <body>
+    <div id="app" class="content">
+      <div class="antenna-panel">
+        <div id="antenna-diagram"></div>
+      </div>
+      <div class="feed-panel">
+        <div id="detection-feed"></div>
+      </div>
+    </div>
+
+    <script>
+      // Listen for theme changes posted from the parent window
+      setInterval(() => {
+        theme = window.parent.document.querySelector("#app").classList.contains("theme--dark") ? "dark" : "light"
+        document.querySelector("#app").classList.toggle("theme--dark", theme == "dark")        
+      },1000)
+    </script>
+  </body>
+</html>
